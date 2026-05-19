@@ -62,37 +62,8 @@
 </head>
 <body class="flex flex-col h-screen w-screen">
 
-    <!-- Complex Site Info Modal (Für Instagram & Co) -->
-    <div id="complexModal" class="fixed inset-0 bg-black bg-opacity-80 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-slate-800 rounded-2xl max-w-lg w-full p-6 border border-slate-600 shadow-2xl relative">
-            <button onclick="document.getElementById('complexModal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors">
-                <i class="fa-solid fa-xmark text-xl"></i>
-            </button>
-            <div class="text-center mb-4">
-                <i class="fa-solid fa-shield-halved text-5xl text-blue-500 mb-3"></i>
-                <h2 class="text-2xl font-bold text-white">Hochsicherheits-Seite erkannt</h2>
-            </div>
-            <div class="text-slate-300 text-sm space-y-3 leading-relaxed">
-                <p>Seiten wie <strong>Instagram</strong> blockieren Anmeldungen innerhalb von iFrames (weißer Bildschirm oder Fehler).</p>
-                <p class="font-semibold text-white pt-2">Deine funktionierenden Optionen:</p>
-                <ul class="list-disc pl-5 space-y-2">
-                    <li><strong>Anonym Profile schauen:</strong> Gib direkt <code class="bg-slate-700 px-1 rounded">instagram.com/name</code> ein.</li>
-                    <li><strong>Profi-Proxy (Empfohlen):</strong> Klicke unten, um CroxyProxy in einem neuen Tab zu öffnen. Dort funktioniert alles, auch Logins!</li>
-                </ul>
-            </div>
-            <div class="mt-6 flex space-x-3">
-                <button onclick="window.open('https://www.croxyproxy.com/', '_blank')" class="flex-1 bg-gradient-to-r from-blue-500 to-indigo-500 hover:opacity-90 text-white font-medium py-2.5 px-4 rounded-lg transition-all shadow-lg flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Zu CroxyProxy
-                </button>
-                <button onclick="document.getElementById('complexModal').classList.add('hidden')" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-medium py-2.5 px-4 rounded-lg transition-all">
-                    Schließen
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- Toast Notification -->
-    <div id="toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-slate-800 border border-slate-600 text-white px-6 py-3 rounded-full shadow-lg z-50 flex items-center space-x-3">
+    <div id="toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-slate-800 border border-slate-600 text-white px-6 py-3 rounded-full shadow-lg z-50 flex items-center space-x-3 transition-all">
         <i id="toastIcon" class="fa-solid fa-circle-info text-emerald-400 text-xl"></i>
         <span id="toastMsg" class="font-medium">Information</span>
     </div>
@@ -107,13 +78,11 @@
 
         <div class="flex-1 flex items-center max-w-5xl mx-auto space-x-2">
             
-            <!-- Die neuen Engine-Optionen -->
-            <div class="relative hidden md:block w-64">
+            <div class="relative hidden md:block w-72">
                 <select id="proxySelector" class="w-full appearance-none bg-slate-800 border border-slate-600 text-sm rounded-l-lg py-2.5 pl-4 pr-8 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-slate-300">
-                    <option value="stealth">Tarnkappen-Tab (Für Poki & Games)</option>
-                    <option value="codetabs">CodeTabs (Text-Seiten)</option>
-                    <option value="croxy">Externer Profi-Proxy</option>
-                    <option value="direct">Direkt im iFrame</option>
+                    <option value="stealth-blockaway">Tarnkappen-Proxy 1 (BlockAway - Empfohlen)</option>
+                    <option value="stealth-croxy">Tarnkappen-Proxy 2 (CroxyProxy)</option>
+                    <option value="iframe-direct">Direkt im App-Fenster (Nur einfache Seiten)</option>
                 </select>
                 <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-400">
                     <i class="fa-solid fa-chevron-down text-xs"></i>
@@ -124,7 +93,7 @@
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                     <i class="fa-solid fa-globe text-emerald-400 text-sm"></i>
                 </div>
-                <input type="text" id="urlInput" placeholder="URL eingeben (z.B. poki.de oder instagram.com/p/...)" 
+                <input type="text" id="urlInput" placeholder="URL eingeben (z.B. poki.de oder instagram.com)" 
                     class="w-full bg-slate-800 border border-slate-600 text-white text-sm rounded-r-lg md:rounded-l-none md:rounded-r-none py-2.5 pl-9 pr-4 focus:outline-none focus:ring-2 focus:ring-emerald-500 placeholder-slate-400 transition-all"
                     onkeydown="if(event.key === 'Enter') loadUrl()">
             </div>
@@ -136,14 +105,13 @@
         </div>
 
         <div class="hidden sm:flex items-center space-x-4 ml-4 text-slate-400">
-            <button onclick="document.getElementById('browserFrame').src=''" class="hover:text-white transition-colors" title="Home">
+            <button onclick="resetBrowser()" class="hover:text-white transition-colors" title="Home">
                 <i class="fa-solid fa-house"></i>
             </button>
         </div>
     </header>
 
     <main class="flex-1 relative bg-slate-900 w-full">
-        <!-- Startbildschirm -->
         <div id="startScreen" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-0">
             <div class="flex space-x-4 mb-6">
                 <div class="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center shadow-lg border border-slate-700">
@@ -153,15 +121,14 @@
                     <i class="fa-brands fa-instagram text-3xl text-white"></i>
                 </div>
             </div>
-            <h1 class="text-3xl font-bold mb-2">Ultimate Proxy Engine</h1>
-            <p class="text-slate-400 max-w-md text-sm leading-relaxed mb-6">
-                Der neue <strong class="text-emerald-400">Tarnkappen-Modus</strong> (about:blank Cloaking) ist verfügbar!<br><br>
-                Nutze ihn für <strong>Poki</strong> und andere Spiele. Er umgeht iFrame-Blockaden und versteckt die URL als "Google Drive", um Netzwerkfilter auszutricksen.
+            <h1 class="text-3xl font-bold mb-2">Stealth Proxy Browser</h1>
+            <p class="text-slate-400 max-w-xl text-sm leading-relaxed mb-6">
+                Willkommen beim ultimativen Proxy-System! <br><br>
+                Nutze den voreingestellten <strong class="text-emerald-400">Tarnkappen-Proxy</strong> für schwere Seiten wie <strong class="text-white">Poki.de</strong> oder <strong class="text-white">Instagram</strong>.
             </p>
         </div>
 
-        <!-- Browser Frame -->
-        <iframe id="browserFrame" class="browser-frame relative z-10 hidden" allow="fullscreen" src=""></iframe>
+        <iframe id="browserFrame" class="browser-frame relative z-10 hidden" allow="fullscreen; autoplay" src=""></iframe>
     </main>
 
     <script>
@@ -175,56 +142,22 @@
         const toastMsg = document.getElementById('toastMsg');
         const toastIcon = document.getElementById('toastIcon');
 
-        function showToast(message, isInsta = false) {
+        function showToast(message, type = 'info') {
             toastMsg.innerText = message;
-            
-            // Design anpassen je nach Meldung
-            if(isInsta) {
-                toast.className = "fixed top-20 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-pink-500 to-orange-400 text-white px-6 py-3 rounded-full shadow-lg z-50 flex items-center space-x-3 transition-all opacity-0 -translate-y-5";
-                toastIcon.className = "fa-brands fa-instagram text-xl";
-            } else {
-                toast.className = "fixed top-20 left-1/2 transform -translate-x-1/2 bg-slate-800 border border-slate-600 text-white px-6 py-3 rounded-full shadow-lg z-50 flex items-center space-x-3 transition-all opacity-0 -translate-y-5";
-                toastIcon.className = "fa-solid fa-rocket text-emerald-400 text-xl";
-            }
-
-            // Kurzer Delay für CSS Transition
-            setTimeout(() => {
-                toast.classList.add('opacity-100', 'translate-y-0');
-            }, 10);
-            
-            setTimeout(() => { 
-                toast.classList.remove('opacity-100', 'translate-y-0'); 
-            }, 4000);
+            toast.className = "fixed top-20 left-1/2 transform -translate-x-1/2 bg-slate-800 border border-slate-600 text-white px-6 py-3 rounded-full shadow-lg z-50 flex items-center space-x-3 transition-all";
+            setTimeout(() => { toast.classList.add('opacity-100'); }, 10);
+            setTimeout(() => { toast.classList.remove('opacity-100'); }, 4000);
         }
 
-        // NEU: Der Tarnkappen-Tab (about:blank Cloaking)
-        function openStealthTab(url) {
-            // Öffnet einen frischen, "leeren" Tab (umgeht URL-Filter)
+        function openStealthProxy(url, provider) {
+            let actionUrl = provider === "croxy" ? "https://www.croxyproxy.com/_de/request" : "https://www.blockaway.net/_de/request";
             let win = window.open('about:blank', '_blank');
             if (!win) {
-                showToast("Pop-ups blockiert! Bitte erlaube Pop-ups für den Tarnmodus.");
+                showToast("Pop-up blockiert! Bitte Pop-ups erlauben.");
                 return;
             }
-            
-            // Schreibt eine Webseite IN den leeren Tab, die getarnt ist
-            win.document.write(`
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <title>Google Drive - My Drive</title>
-                    <link rel="icon" href="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_32dp.png">
-                    <style>
-                        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
-                        iframe { width: 100%; height: 100%; border: none; }
-                    </style>
-                </head>
-                <body>
-                    <iframe src="${url}" allow="fullscreen; autoplay"></iframe>
-                </body>
-                </html>
-            `);
+            win.document.write(`<html><body><form id="p" action="${actionUrl}" method="post"><input name="url" value="${url}"></form><script>document.getElementById('p').submit();<\/script></body></html>`);
             win.document.close();
-            showToast("Tarnkappen-Tab erfolgreich geöffnet!");
             setLoadingState(false);
         }
 
@@ -233,114 +166,29 @@
             if (!rawUrl) return;
             if (!rawUrl.startsWith('http')) rawUrl = 'https://' + rawUrl;
 
-            startScreen.classList.add('hidden');
-            browserFrame.classList.remove('hidden');
             setLoadingState(true);
+            const engine = proxySelector.value;
 
-            // iFrame resetten
-            browserFrame.src = "about:blank";
-            browserFrame.removeAttribute('srcdoc');
-
-            // ==========================================
-            // 🔥 INSTAGRAM ENGINE 🔥
-            // ==========================================
-            if (rawUrl.toLowerCase().includes('instagram.com') || rawUrl.toLowerCase().includes('instagram.de')) {
-                if (rawUrl.includes('/p/') || rawUrl.includes('/reel/')) {
-                    try {
-                        let urlObj = new URL(rawUrl);
-                        let cleanPath = urlObj.origin + urlObj.pathname;
-                        if (!cleanPath.endsWith('/')) cleanPath += '/';
-                        let embedUrl = cleanPath + 'embed/';
-                        
-                        showToast("Instagram Embed-Modus aktiv!", true);
-                        urlInput.value = cleanPath; 
-                        browserFrame.src = embedUrl;
-                        return; 
-                    } catch(e) { console.error(e); }
-                } else {
-                    let usernameMatch = rawUrl.match(/instagram\.(com|de)\/([a-zA-Z0-9._]+)\/?/);
-                    if (usernameMatch && usernameMatch[2] && usernameMatch[2] !== 'explore') {
-                        let username = usernameMatch[2];
-                        showToast(`Leite auf anonymen Viewer für @${username} um.`, true);
-                        browserFrame.src = `https://urlebird.com/user/${username}/`; 
-                        return;
-                    } else {
-                        setLoadingState(false);
-                        document.getElementById('complexModal').classList.remove('hidden');
-                        return;
-                    }
-                }
-            }
-
-            // ==========================================
-            // 🔥 NORMALE WEBSITES & POKI 🔥
-            // ==========================================
-            urlInput.value = rawUrl;
-            
-            // 1. Der Tarnkappen-Modus (Poki-Lösung)
-            if (proxySelector.value === 'stealth') {
-                openStealthTab(rawUrl);
-                return;
-            }
-
-            // 2. Profi Proxy (Neuer Tab)
-            if (proxySelector.value === 'croxy') {
-                showToast("Öffne CroxyProxy...");
-                window.open('https://www.croxyproxy.com/', '_blank');
-                setLoadingState(false);
-                return;
-            }
-            
-            // 3. Direkt im iFrame (ohne Proxy)
-            if (proxySelector.value === 'direct') {
+            if (engine.startsWith('stealth')) {
+                openStealthProxy(rawUrl, engine === 'stealth-croxy' ? 'croxy' : 'blockaway');
+            } else {
+                startScreen.classList.add('hidden');
+                browserFrame.classList.remove('hidden');
                 browserFrame.src = rawUrl;
-                return;
             }
+        }
 
-            // 4. CodeTabs Proxy (Für simple Textseiten, schlägt bei Poki oft fehl)
-            if (proxySelector.value === 'codetabs') {
-                try {
-                    showToast("Lade Quellcode (CodeTabs)...");
-                    const proxyUrl = `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(rawUrl)}`;
-                    const response = await fetch(proxyUrl);
-                    if (!response.ok) throw new Error("Codetabs Netzwerkfehler");
-                    let html = await response.text(); 
-                    
-                    if (html) {
-                        const baseTag = `<base href="${rawUrl}">`;
-                        if (html.match(/<head[^>]*>/i)) {
-                            html = html.replace(/<head[^>]*>/i, `$& \n${baseTag}`);
-                        } else {
-                            html = `<head>\n${baseTag}\n</head>\n` + html;
-                        }
-                        // Entfernt bösartige Scripts, die das iFrame sprengen
-                        html = html.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "<!-- Script entfernt -->");
-                        
-                        browserFrame.srcdoc = html;
-                    }
-                } catch (error) {
-                    console.error("Proxy Fetch Error:", error);
-                    browserFrame.src = `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(rawUrl)}`;
-                }
-            }
+        function resetBrowser() {
+            browserFrame.src = "about:blank";
+            browserFrame.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+            urlInput.value = "";
         }
 
         function setLoadingState(isLoading) {
-            if (isLoading) {
-                goIcon.classList.add('hidden');
-                loadingSpinner.style.display = 'block';
-            } else {
-                goIcon.classList.remove('hidden');
-                loadingSpinner.style.display = 'none';
-            }
+            goIcon.style.display = isLoading ? 'none' : 'block';
+            loadingSpinner.style.display = isLoading ? 'block' : 'none';
         }
-
-        browserFrame.onload = function() {
-            setLoadingState(false);
-        };
-        
-        // Timeout Fallback
-        setTimeout(() => { setLoadingState(false); }, 6000);
     </script>
 </body>
 </html>
